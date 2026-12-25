@@ -28,7 +28,8 @@ Worker(lambda: psycopg.connect(DSN), "invoices", handle, worker_id="host-a:1").r
 
 Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). The tests and the demo start a
 throwaway PostgreSQL from the pip-installed [`pgserver`](https://pypi.org/project/pgserver/)
-package, so nothing else is needed.
+package, so nothing else is needed. `pgserver` has no builds for Python 3.13 or newer, so
+`.python-version` pins 3.12 for work in this repository; uv downloads it when it is missing.
 
 ```bash
 make install   # .venv with dev tools and the bundled PostgreSQL
