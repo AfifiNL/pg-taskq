@@ -273,7 +273,7 @@ def test_keepalives_are_set_on_tcp_sockets(conn: Conn) -> None:
                 socket = client.fileno()
 
         assert harden_socket(Fake())
-        assert client.getsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE) == 1
+        assert client.getsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE) != 0  # Linux: 1, macOS: 8
         if hasattr(socket, "TCP_KEEPIDLE"):
             assert client.getsockopt(socket.IPPROTO_TCP, socket.TCP_KEEPIDLE) == 30
     finally:
